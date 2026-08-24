@@ -3,358 +3,506 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>袁佳婷 · 个人网站</title>
+  <title>袁佳婷 · 用代码创造有温度的产品</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Monad 设计系统色板 */
-      --bg: #f6f3f1;        /* Parchment */
-      --text: #242424;      /* Off-Black */
-      --muted: #4e4d4d;     /* 次级文字 */
-      --border: #cecac8;    /* Ash */
-      --accent: #2b59d1;    /* Lake Blue */
+      /* Hatch — hand-drawn zine meets pastel candy store */
+      --cream: #f5f4f0;
+      --white: #ffffff;
+      --ink: #000000;
+      --charcoal: #222222;
+      --slate: #333333;
+      --fog: #dddfe2;
+      --mint: #99ffcc;
+      --plum: #160042;
+      --aubergine: #26153f;
+      --sky: #7bbbff;
+      --pink: #ff99cc;
+      --peach: #ffcc99;
 
-      /* 字体 */
-      --serif: "Newsreader", "Georgia", "Times New Roman", serif;
-      --mono: "JetBrains Mono", "SFMono-Regular", "Menlo", monospace;
+      --serif: "DM Serif Display", "Georgia", "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+              "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--mono);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ============ 高亮笔触（薄荷手绘划痕） ============ */
+    .hl {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 6px;
+      margin: 0 -6px;
+      white-space: nowrap;
+    }
+    .hl::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      bottom: -8%;
+      background: var(--mint);
+      border-radius: 52% 48% 46% 54% / 60% 54% 46% 40%;
+      transform: rotate(-1.6deg);
+      z-index: -1;
+    }
+    .hl--b::before {
+      top: 44%;
+      bottom: -4%;
+      border-radius: 46% 54% 52% 48% / 48% 58% 42% 52%;
+      transform: rotate(1.4deg);
+    }
+
+    /* ============ 按钮 ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .btn-mint:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-outline:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--ink); background: var(--white); }
+
+    .btn-sm { font-size: 15px; padding: 8px 14px; }
 
     /* ============ 导航 ============ */
     header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(246, 243, 241, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: var(--cream);
     }
-
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 28px;
-      height: 72px;
+      padding: 20px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
     }
-
     .logo {
       font-family: var(--serif);
-      font-size: 1.6rem;
-      font-weight: 500;
-      color: var(--text);
+      font-size: 24px;
+      color: var(--ink);
       text-decoration: none;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      background: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 700;
+    }
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 8px;
       list-style: none;
     }
-
     .nav-links a {
-      color: var(--muted);
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      transition: color 0.2s;
+      border-radius: 9999px;
+      transition: background 0.15s;
     }
-
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a:hover { background: var(--white); }
+    .nav-pill {
+      background: var(--mint);
+      border: 1px solid var(--ink);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
     }
+    .nav-pill:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 
     /* ============ Hero ============ */
     .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 120px 28px 100px;
+      position: relative;
       text-align: center;
+      padding: 96px 32px 64px;
     }
 
-    .hero .eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 28px;
+    .confetti { position: absolute; inset: 0; pointer-events: none; }
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      display: block;
     }
+    .dot--pink { background: var(--pink); }
+    .dot--sky { background: var(--sky); }
+    .dot--peach { background: var(--peach); }
+    .dot--mint { background: var(--mint); }
 
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(3rem, 8vw, 5rem);
+      font-size: clamp(48px, 11vw, 132px);
       font-weight: 400;
-      letter-spacing: -1.6px;
-      line-height: 1.05;
-      color: var(--text);
-      margin-bottom: 28px;
+      line-height: 1.02;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      max-width: 1000px;
+      margin: 0 auto 28px;
     }
 
     .hero .subtext {
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: var(--muted);
-      line-height: 1.35;
-      max-width: 620px;
-      margin: 0 auto 44px;
+      font-size: 18px;
+      color: var(--charcoal);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.55;
     }
 
     .btn-group {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 16px 32px;
-      border-radius: 100px;
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      font-weight: 500;
-      transition: transform 0.15s, background 0.2s, color 0.2s;
+    .mascot {
+      width: 130px;
+      height: auto;
+      margin: 56px auto 0;
+      display: block;
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
+    /* ============ 数字条 ============ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
     }
-
-    .btn-primary:hover {
-      background: #2349b0;
-      transform: translateY(-2px);
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
     }
-
-    .btn-ghost {
-      border: 1px solid var(--text);
-      color: var(--text);
-      background: transparent;
+    .stat-card .num {
+      font-family: var(--serif);
+      font-size: 44px;
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
-
-    .btn-ghost:hover {
-      background: var(--text);
-      color: var(--bg);
-      transform: translateY(-2px);
+    .stat-card .lab {
+      font-size: 14px;
+      color: var(--slate);
+      margin-top: 8px;
     }
+    .stat-card:nth-child(1) .num { color: var(--ink); }
+    .stat-card:nth-child(2) .num { color: var(--aubergine); }
+    .stat-card:nth-child(3) .num { color: var(--ink); }
+    .stat-card:nth-child(4) .num { color: var(--aubergine); }
 
-    .btn-dark {
-      background: var(--text);
-      color: #fff;
-    }
-
-    .btn-dark:hover {
-      background: #000;
-      transform: translateY(-2px);
-    }
-
-    /* ============ 区块通用 ============ */
+    /* ============ 区块 ============ */
     section.block {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 72px 28px;
-      border-top: 1px solid var(--border);
+      padding: 80px 0;
+      border-top: 1px solid var(--ink);
     }
+    section.block--alt { background: var(--white); }
 
     .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 48px;
-      gap: 16px;
-      flex-wrap: wrap;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      text-align: center;
     }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--ink);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      background: var(--white);
+      margin-bottom: 20px;
+    }
+    .section-kicker .k-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); border: 1px solid var(--ink); }
 
     .section-title {
       font-family: var(--serif);
-      font-size: 2.5rem;
+      font-size: clamp(36px, 6vw, 64px);
       font-weight: 400;
-      letter-spacing: -0.03em;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
     }
-
-    .section-index {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
+    .section-sub {
+      font-size: 18px;
+      color: var(--charcoal);
+      margin-top: 16px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     /* ============ 关于 ============ */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: stretch;
     }
-
     .about-text p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 18px;
-      max-width: 56ch;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+      max-width: 60ch;
     }
+    .about-text p strong { color: var(--ink); font-weight: 700; }
 
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
-    }
-
-    .stat-card .num {
-      font-family: var(--serif);
-      font-size: 2.2rem;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .stat-card .lab {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* ============ 技能（pipeline 节点标签） ============ */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .node-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      padding: 12px 20px;
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text);
-    }
-
-    .node-tag .ico {
-      font-size: 0.75rem;
-    }
-
-    /* ============ 项目（feature 卡片） ============ */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 40px;
-      padding: 40px;
+    .about-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      transition: border-color 0.2s, transform 0.2s;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .about-list .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
     }
 
-    .card:hover {
-      border-color: var(--text);
-      transform: translateY(-4px);
+    .about-card {
+      background: var(--cream);
+      border: 1px solid var(--ink);
+      border-radius: 40px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
     }
+    .about-card .quote {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .about-card .who {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: auto;
+    }
+    .about-card .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: var(--sky);
+      font-family: var(--serif);
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-card .name { font-size: 17px; font-weight: 700; }
+    .about-card .role { font-size: 14px; color: var(--slate); }
 
+    /* ============ 技能 ============ */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: 9999px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .skill-pill:hover { transform: translate(-1px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+    .skill-pill .ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .skill-pill .lv { font-size: 13px; font-weight: 400; color: var(--slate); }
+    .ico--mint { background: var(--mint); }
+    .ico--sky { background: var(--sky); }
+    .ico--pink { background: var(--pink); }
+    .ico--peach { background: var(--peach); }
+
+    /* ============ 项目 ============ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translate(-2px, -3px); box-shadow: 4px 4px 0 var(--ink); }
     .card .icon {
-      font-size: 1.25rem;
-      color: var(--text);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
     }
-
     .card h3 {
       font-family: var(--serif);
-      font-size: 1.5rem;
+      font-size: 24px;
       font-weight: 400;
-      color: var(--text);
       line-height: 1.2;
+      letter-spacing: -0.01em;
     }
-
     .card p {
-      font-size: 1rem;
-      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--charcoal);
       flex: 1;
     }
-
-    .card .tags {
-      gap: 8px;
-    }
-
+    .card .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .card .tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--ink);
       border-radius: 9999px;
-      padding: 6px 12px;
+      padding: 4px 12px;
     }
+    .tag--mint { background: var(--mint); }
+    .tag--sky { background: var(--sky); }
+    .tag--pink { background: var(--pink); }
+    .tag--peach { background: var(--peach); }
+    .tag--white { background: var(--white); }
 
     .card .links {
       display: flex;
-      gap: 20px;
-      padding-top: 8px;
+      gap: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--fog);
     }
-
     .card .links a {
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .card .links a:hover {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
       text-decoration: underline;
+      text-decoration-color: var(--fog);
+      text-underline-offset: 3px;
     }
+    .card .links a:hover { text-decoration-color: var(--ink); }
 
-    /* ============ FAQ 折叠 ============ */
-    .faq-item {
-      border-bottom: 1px solid var(--border);
+    /* ============ FAQ ============ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      border-top: 1px solid var(--ink);
     }
-
-    .faq-item:first-child {
-      border-top: 1px solid var(--border);
-    }
-
+    .faq-item { border-bottom: 1px solid var(--ink); }
     .faq-q {
       width: 100%;
       background: none;
@@ -362,111 +510,175 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 40px 0;
+      gap: 16px;
+      padding: 24px 4px;
       cursor: pointer;
       text-align: left;
+      font-family: var(--sans);
     }
-
     .faq-q .q {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
-
     .faq-q .chev {
-      font-size: 1.25rem;
-      color: var(--text);
-      transition: transform 0.25s;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: transform 0.25s, background 0.2s;
       flex-shrink: 0;
-      margin-left: 16px;
     }
-
     .faq-item.open .chev {
       transform: rotate(180deg);
+      background: var(--mint);
     }
-
     .faq-a {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease;
     }
-
     .faq-a p {
-      color: var(--muted);
-      padding-bottom: 40px;
-      max-width: 60ch;
+      color: var(--charcoal);
+      font-size: 17px;
+      line-height: 1.6;
+      padding: 0 46px 24px 4px;
+      max-width: 62ch;
+    }
+
+    /* ============ CTA 横幅 ============ */
+    .cta-banner {
+      border: 1px solid var(--ink);
+      border-radius: 40px;
+      background: var(--white);
+      padding: 72px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      margin-bottom: 16px;
+    }
+    .cta-banner p {
+      font-size: 18px;
+      color: var(--charcoal);
+      max-width: 520px;
+      margin: 0 auto 32px;
     }
 
     /* ============ 联系 ============ */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
-
     .contact-card {
-      border: 1px solid var(--border);
-      border-radius: 40px;
-      padding: 40px;
+      background: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: 16px;
+      padding: 24px;
       text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.2s, transform 0.2s;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-
-    .contact-card:hover {
-      border-color: var(--text);
-      transform: translateY(-4px);
-    }
-
+    .contact-card:hover { transform: translate(-2px, -3px); box-shadow: 4px 4px 0 var(--ink); }
     .contact-card .icon {
-      font-size: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: var(--mint);
     }
-
-    .contact-card .name {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-    }
-
-    .contact-card .val {
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
+    .contact-card:nth-child(2) .icon { background: var(--sky); }
+    .contact-card:nth-child(3) .icon { background: var(--pink); }
+    .contact-card:nth-child(4) .icon { background: var(--peach); }
+    .contact-card .name { font-size: 17px; font-weight: 700; }
+    .contact-card .val { font-size: 14px; color: var(--slate); word-break: break-all; }
 
     /* ============ 页脚 ============ */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 28px;
-      max-width: 1120px;
-      margin: 0 auto;
+      border-top: 1px solid var(--ink);
+      background: var(--cream);
+      padding: 56px 0 32px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 32px;
+    }
+    .footer-brand p { font-size: 15px; color: var(--slate); max-width: 300px; margin-top: 12px; }
+    .footer-links { display: flex; gap: 56px; flex-wrap: wrap; }
+    .footer-col h4 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      font-size: 15px;
+      color: var(--charcoal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--fog);
+      padding-bottom: 1px;
+    }
+    .footer-col a:hover { border-color: var(--ink); }
+    .footer-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      flex-wrap: wrap;
+      padding-top: 24px;
+      font-size: 14px;
+      color: var(--slate);
     }
+    .footer-bottom .legal { display: flex; gap: 20px; }
+    .footer-bottom .legal a {
+      color: var(--slate);
+      text-decoration: underline;
+      text-decoration-color: var(--fog);
+      text-underline-offset: 3px;
+    }
+    .footer-bottom .legal a:hover { text-decoration-color: var(--ink); }
 
     /* ============ 响应式 ============ */
-    @media (max-width: 768px) {
-      .nav-links {
-        gap: 16px;
-      }
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding: 80px 20px 64px;
-      }
-      section.block {
-        padding: 56px 20px;
-      }
+    @media (max-width: 960px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 64px 20px 48px; }
+      .hero h1 { font-size: clamp(44px, 14vw, 64px); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 48px 24px; }
+      section.block { padding: 56px 0; }
+      .about-card { padding: 24px; }
     }
   </style>
 </head>
@@ -475,7 +687,10 @@
   <!-- 导航 -->
   <header class="nav">
     <div class="nav-inner">
-      <a href="#top" class="logo">袁佳婷</a>
+      <a href="#top" class="logo">
+        <span class="logo-mark">袁</span>
+        袁佳婷
+      </a>
       <ul class="nav-links">
         <li><a href="#about">关于</a></li>
         <li><a href="#skills">技能</a></li>
@@ -483,260 +698,373 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">联系</a></li>
       </ul>
+      <a href="#contact" class="nav-pill">聊聊合作 🚀</a>
     </div>
   </header>
 
   <!-- Hero -->
   <div class="hero" id="top">
-    <p class="eyebrow">个人网站 · Personal Website</p>
-    <h1>用代码创造<br>有温度的产品</h1>
+    <!-- 散落彩点 -->
+    <div class="confetti">
+      <span class="dot dot--pink" style="width:12px;height:12px;left:12%;top:20%;"></span>
+      <span class="dot dot--sky" style="width:9px;height:9px;left:20%;top:58%;"></span>
+      <span class="dot dot--peach" style="width:11px;height:11px;left:8%;top:70%;"></span>
+      <span class="dot dot--mint" style="width:8px;height:8px;left:28%;top:30%;"></span>
+      <span class="dot dot--peach" style="width:7px;height:7px;right:16%;top:24%;"></span>
+      <span class="dot dot--pink" style="width:12px;height:12px;right:10%;top:52%;"></span>
+      <span class="dot dot--sky" style="width:9px;height:9px;right:24%;top:66%;"></span>
+      <span class="dot dot--mint" style="width:10px;height:10px;right:30%;top:18%;"></span>
+    </div>
+
+    <h1>用代码创造<br><span class="hl">有温度</span>的产品</h1>
     <p class="subtext">
       你好，我是袁佳婷 —— 一名热爱 Web 开发与人工智能的开发者，
-      专注于把有趣的灵感变成真实可用的作品。
+      专注把有趣的灵感变成真实可用的作品。
     </p>
     <div class="btn-group">
-      <a href="#projects" class="btn btn-primary">查看项目</a>
-      <a href="#contact" class="btn btn-ghost">联系我</a>
+      <a href="#projects" class="btn btn-mint">看看项目 ✨</a>
+      <a href="#contact" class="btn btn-outline">联系我</a>
+    </div>
+
+    <!-- 吉祥物：蓝色对话框 + 粉色耳机 -->
+    <svg class="mascot" viewBox="0 0 150 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吉祥物">
+      <path d="M40 102 L48 122 L62 106" fill="#7bbbff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="20" y="16" width="110" height="88" rx="42" fill="#7bbbff" stroke="#000" stroke-width="2.5"/>
+      <path d="M38 46 A38 32 0 0 1 112 46" stroke="#ff99cc" stroke-width="7" stroke-linecap="round"/>
+      <rect x="26" y="40" width="14" height="22" rx="7" fill="#ff99cc" stroke="#000" stroke-width="2"/>
+      <rect x="110" y="40" width="14" height="22" rx="7" fill="#ff99cc" stroke="#000" stroke-width="2"/>
+      <circle cx="54" cy="62" r="5.5" fill="#000"/>
+      <path d="M82 60 Q88 55 94 60" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 76 Q75 86 90 76" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="45" cy="73" r="4" fill="#ff99cc" opacity="0.8"/>
+      <circle cx="105" cy="73" r="4" fill="#ff99cc" opacity="0.8"/>
+      <path d="M14 10 L16.5 16 L23 18.5 L16.5 21 L14 27 L11.5 21 L5 18.5 L11.5 16 Z" fill="#ffcc99" stroke="#000" stroke-width="1.2"/>
+      <path d="M132 24 L133.6 28 L138 29.6 L133.6 31.2 L132 36 L130.4 31.2 L126 29.6 L130.4 28 Z" fill="#ff99cc" stroke="#000" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- 数字条 -->
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">10+</div><div class="lab">个人项目</div></div>
+      <div class="stat-card"><div class="num">3年+</div><div class="lab">开发经验</div></div>
+      <div class="stat-card"><div class="num">50+</div><div class="lab">技术博客</div></div>
+      <div class="stat-card"><div class="num">∞</div><div class="lab">学习热情</div></div>
     </div>
   </div>
 
   <!-- 关于 -->
   <section class="block" id="about">
-    <div class="section-head">
-      <h2 class="section-title">关于我</h2>
-      <span class="section-index">01 / About</span>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          我是一名热爱技术的开发者，喜欢探索新技术并动手实践。
-          从个人项目到开源贡献，始终保持着好奇心和学习的热情。
-        </p>
-        <p>
-          我相信代码可以改变世界，也希望通过自己的作品帮助更多人。
-          平时专注研究 Web 前端、后端开发和人工智能相关的领域。
-        </p>
-        <p>
-          工作之余，我喜欢阅读、旅行和摄影，用镜头记录生活中的美好瞬间。
-        </p>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker"><span class="k-dot"></span> 01 · 关于我</span>
+        <h2 class="section-title">保持<span class="hl hl--b">好奇心</span></h2>
+        <p class="section-sub">用技术解决真实的问题，让作品自己说话。</p>
       </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="num">10+</div>
-          <div class="lab">个人项目</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            我是一名热爱技术的<strong>全栈开发者</strong>，喜欢探索新技术并动手实践。
+            从个人项目到开源贡献，始终保持着好奇心和学习的热情。
+          </p>
+          <p>
+            我相信代码可以改变世界，也希望通过自己的作品帮助更多人。
+            平时专注研究 Web 前端、后端开发和人工智能相关的领域。
+          </p>
+          <ul class="about-list">
+            <li><span class="check">✓</span> 精通 HTML / CSS / JavaScript 前端开发</li>
+            <li><span class="check">✓</span> 熟练使用 Python 进行后端与 AI 开发</li>
+            <li><span class="check">✓</span> 热爱开源，持续输出技术内容</li>
+          </ul>
         </div>
-        <div class="stat-card">
-          <div class="num">3年+</div>
-          <div class="lab">开发经验</div>
-        </div>
-        <div class="stat-card">
-          <div class="num">50+</div>
-          <div class="lab">技术博客</div>
-        </div>
-        <div class="stat-card">
-          <div class="num">∞</div>
-          <div class="lab">学习热情</div>
+        <div class="about-card">
+          <p class="quote">工作之余，我喜欢阅读、旅行和摄影，用镜头记录生活中的美好瞬间。</p>
+          <div class="who">
+            <span class="avatar">袁</span>
+            <div>
+              <div class="name">袁佳婷</div>
+              <div class="role">Web 开发者 · AI 爱好者</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 技能 -->
-  <section class="block" id="skills">
-    <div class="section-head">
-      <h2 class="section-title">技能栈</h2>
-      <span class="section-index">02 / Skills</span>
-    </div>
-    <div class="tags">
-      <span class="node-tag"><span class="ico">🌐</span> HTML / CSS</span>
-      <span class="node-tag"><span class="ico">⚡</span> JavaScript</span>
-      <span class="node-tag"><span class="ico">🐍</span> Python</span>
-      <span class="node-tag"><span class="ico">🤖</span> 人工智能</span>
-      <span class="node-tag"><span class="ico">🗄️</span> 数据库</span>
-      <span class="node-tag"><span class="ico">🎨</span> UI 设计</span>
-      <span class="node-tag"><span class="ico">🔧</span> Git</span>
-      <span class="node-tag"><span class="ico">📦</span> Node.js</span>
+  <section class="block block--alt" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker"><span class="k-dot"></span> 02 · 技能栈</span>
+        <h2 class="section-title">我的<span class="hl">工具箱</span></h2>
+        <p class="section-sub">覆盖前端、后端与人工智能的完整技术组合。</p>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-pill"><span class="ico ico--mint">🌐</span> HTML / CSS <span class="lv">· 精通</span></span>
+        <span class="skill-pill"><span class="ico ico--sky">⚡</span> JavaScript <span class="lv">· 精通</span></span>
+        <span class="skill-pill"><span class="ico ico--pink">🐍</span> Python <span class="lv">· 熟练</span></span>
+        <span class="skill-pill"><span class="ico ico--peach">🤖</span> 人工智能 <span class="lv">· 熟练</span></span>
+        <span class="skill-pill"><span class="ico ico--mint">🗄️</span> 数据库 <span class="lv">· 熟练</span></span>
+        <span class="skill-pill"><span class="ico ico--sky">🎨</span> UI 设计 <span class="lv">· 掌握</span></span>
+        <span class="skill-pill"><span class="ico ico--pink">🔧</span> Git <span class="lv">· 熟练</span></span>
+        <span class="skill-pill"><span class="ico ico--peach">📦</span> Node.js <span class="lv">· 掌握</span></span>
+      </div>
     </div>
   </section>
 
   <!-- 项目 -->
   <section class="block" id="projects">
-    <div class="section-head">
-      <h2 class="section-title">个人项目</h2>
-      <span class="section-index">03 / Projects</span>
-    </div>
-    <div class="projects-grid">
-
-      <div class="card">
-        <div class="icon">🤖</div>
-        <h3>智能聊天助手</h3>
-        <p>基于大语言模型构建的智能对话应用，支持多轮对话、上下文理解和个性化回复。</p>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">AI</span>
-          <span class="tag">Web</span>
-        </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
-        </div>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker"><span class="k-dot"></span> 03 · 项目</span>
+        <h2 class="section-title">个人<span class="hl hl--b">项目</span></h2>
+        <p class="section-sub">从灵感到落地，每一行代码都在解决真实的问题。</p>
       </div>
+      <div class="projects-grid">
 
-      <div class="card">
-        <div class="icon">📝</div>
-        <h3>个人博客系统</h3>
-        <p>从零搭建的个人博客平台，支持 Markdown 写作、标签分类和全文搜索功能。</p>
-        <div class="tags">
-          <span class="tag">HTML/CSS</span>
-          <span class="tag">JavaScript</span>
+        <div class="card">
+          <div class="icon" style="background:var(--mint);">🤖</div>
+          <h3>智能聊天助手</h3>
+          <p>基于大语言模型构建的智能对话应用，支持多轮对话、上下文理解和个性化回复。</p>
+          <div class="tags">
+            <span class="tag tag--mint">Python</span>
+            <span class="tag tag--sky">AI</span>
+            <span class="tag tag--white">Web</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
         </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
+
+        <div class="card">
+          <div class="icon" style="background:var(--sky);">📝</div>
+          <h3>个人博客系统</h3>
+          <p>从零搭建的个人博客平台，支持 Markdown 写作、标签分类和全文搜索功能。</p>
+          <div class="tags">
+            <span class="tag tag--sky">HTML/CSS</span>
+            <span class="tag tag--pink">JavaScript</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
         </div>
+
+        <div class="card">
+          <div class="icon" style="background:var(--pink);">📊</div>
+          <h3>数据可视化面板</h3>
+          <p>实时数据可视化仪表盘，通过图表直观展示业务数据，支持自定义筛选和导出。</p>
+          <div class="tags">
+            <span class="tag tag--pink">JavaScript</span>
+            <span class="tag tag--peach">图表库</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:var(--peach);">📱</div>
+          <h3>待办事项应用</h3>
+          <p>简洁高效的待办事项管理工具，支持任务分类、优先级设置和本地数据持久化。</p>
+          <div class="tags">
+            <span class="tag tag--peach">JavaScript</span>
+            <span class="tag tag--white">响应式</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:var(--mint);">🎮</div>
+          <h3>小游戏合集</h3>
+          <p>用原生 JavaScript 开发的休闲小游戏，包含贪吃蛇、俄罗斯方块等经典玩法。</p>
+          <div class="tags">
+            <span class="tag tag--mint">JavaScript</span>
+            <span class="tag tag--sky">Canvas</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:var(--sky);">🌍</div>
+          <h3>天气查询网站</h3>
+          <p>调用开放 API 的天气查询应用，支持城市搜索、未来天气预报和主题切换。</p>
+          <div class="tags">
+            <span class="tag tag--sky">API</span>
+            <span class="tag tag--white">Web</span>
+          </div>
+          <div class="links">
+            <a href="#">查看详情 →</a>
+            <a href="#">源码</a>
+          </div>
+        </div>
+
       </div>
-
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3>数据可视化面板</h3>
-        <p>实时数据可视化仪表盘，通过图表直观展示业务数据，支持自定义筛选和导出。</p>
-        <div class="tags">
-          <span class="tag">JavaScript</span>
-          <span class="tag">图表库</span>
-        </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="icon">📱</div>
-        <h3>待办事项应用</h3>
-        <p>简洁高效的待办事项管理工具，支持任务分类、优先级设置和本地数据持久化。</p>
-        <div class="tags">
-          <span class="tag">JavaScript</span>
-          <span class="tag">响应式</span>
-        </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="icon">🎮</div>
-        <h3>小游戏合集</h3>
-        <p>用原生 JavaScript 开发的休闲小游戏，包含贪吃蛇、俄罗斯方块等经典玩法。</p>
-        <div class="tags">
-          <span class="tag">JavaScript</span>
-          <span class="tag">Canvas</span>
-        </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="icon">🌍</div>
-        <h3>天气查询网站</h3>
-        <p>调用开放 API 的天气查询应用，支持城市搜索、未来天气预报和主题切换。</p>
-        <div class="tags">
-          <span class="tag">API</span>
-          <span class="tag">Web</span>
-        </div>
-        <div class="links">
-          <a href="#">查看详情 →</a>
-          <a href="#">源码</a>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="block" id="faq">
-    <div class="section-head">
-      <h2 class="section-title">常见问题</h2>
-      <span class="section-index">04 / FAQ</span>
+  <section class="block block--alt" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker"><span class="k-dot"></span> 04 · FAQ</span>
+        <h2 class="section-title">常见<span class="hl">问题</span></h2>
+        <p class="section-sub">关于合作与项目的一些常见疑问。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">
+            <span class="q">我可以和你合作一个项目吗？</span>
+            <span class="chev">↓</span>
+          </button>
+          <div class="faq-a">
+            <p>当然可以！欢迎通过下方联系方式与我交流，无论是产品开发、技术咨询还是设计合作，我都非常乐意沟通。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="q">你主要使用什么技术栈？</span>
+            <span class="chev">↓</span>
+          </button>
+          <div class="faq-a">
+            <p>我主要使用 HTML/CSS、JavaScript、Python 等技术，并对人工智能与 Web 全栈开发有浓厚兴趣，能根据项目需求灵活选择工具。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="q">项目源码在哪里可以找到？</span>
+            <span class="chev">↓</span>
+          </button>
+          <div class="faq-a">
+            <p>大部分项目源码会发布在 GitHub 上，欢迎关注我的主页获取最新动态。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="q">可以远程合作吗？</span>
+            <span class="chev">↓</span>
+          </button>
+          <div class="faq-a">
+            <p>可以，我支持远程协作，通过 Git 和各类协作工具保持高效沟通，确保项目顺利推进。</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="faq-list">
-      <div class="faq-item open">
-        <button class="faq-q">
-          <span class="q">我可以和你合作一个项目吗？</span>
-          <span class="chev">↓</span>
-        </button>
-        <div class="faq-a">
-          <p>当然可以！欢迎通过下方联系方式与我交流，无论是产品开发、技术咨询还是设计合作，我都非常乐意沟通。</p>
+  </section>
+
+  <!-- CTA 横幅 -->
+  <section class="block" id="cta" style="border-top:none;">
+    <div class="container">
+      <div class="cta-banner">
+        <!-- 散落彩点 -->
+        <div class="confetti">
+          <span class="dot dot--pink" style="width:10px;height:10px;left:6%;top:18%;"></span>
+          <span class="dot dot--sky" style="width:8px;height:8px;left:12%;bottom:20%;"></span>
+          <span class="dot dot--peach" style="width:12px;height:12px;right:8%;top:24%;"></span>
+          <span class="dot dot--mint" style="width:9px;height:9px;right:14%;bottom:16%;"></span>
         </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">
-          <span class="q">你主要使用什么技术栈？</span>
-          <span class="chev">↓</span>
-        </button>
-        <div class="faq-a">
-          <p>我主要使用 HTML/CSS、JavaScript、Python 等技术，并对人工智能与 Web 全栈开发有浓厚兴趣，能根据项目需求灵活选择工具。</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q">
-          <span class="q">项目源码在哪里可以找到？</span>
-          <span class="chev">↓</span>
-        </button>
-        <div class="faq-a">
-          <p>大部分项目源码会发布在 GitHub 上，欢迎关注我的主页获取最新动态。</p>
-        </div>
+        <h2>想一起做点<br><span class="hl">有趣</span>的事情吗？</h2>
+        <p>无论是产品想法、技术交流还是合作邀约，都欢迎随时找我聊聊。</p>
+        <a href="#contact" class="btn btn-mint">开始合作 ✨</a>
       </div>
     </div>
   </section>
 
   <!-- 联系 -->
   <section class="block" id="contact">
-    <div class="section-head">
-      <h2 class="section-title">联系我</h2>
-      <span class="section-index">05 / Contact</span>
-    </div>
-    <div class="contact-grid">
-      <a href="mailto:yourname@example.com" class="contact-card">
-        <div class="icon">📧</div>
-        <div class="name">邮箱</div>
-        <div class="val">yourname@example.com</div>
-      </a>
-      <a href="https://github.com/" target="_blank" class="contact-card">
-        <div class="icon">🐙</div>
-        <div class="name">GitHub</div>
-        <div class="val">github.com/yourname</div>
-      </a>
-      <a href="#" class="contact-card">
-        <div class="icon">💬</div>
-        <div class="name">微信</div>
-        <div class="val">your_wechat</div>
-      </a>
-      <a href="#" class="contact-card">
-        <div class="icon">📺</div>
-        <div class="name">B站</div>
-        <div class="val">@yourname</div>
-      </a>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker"><span class="k-dot"></span> 05 · 联系</span>
+        <h2 class="section-title">找到<span class="hl hl--b">我</span></h2>
+        <p class="section-sub">从这里开始一段新的合作。</p>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:yourname@example.com" class="contact-card">
+          <div class="icon">📧</div>
+          <div class="name">邮箱</div>
+          <div class="val">yourname@example.com</div>
+        </a>
+        <a href="https://github.com/" target="_blank" class="contact-card">
+          <div class="icon">🐙</div>
+          <div class="name">GitHub</div>
+          <div class="val">github.com/yourname</div>
+        </a>
+        <a href="#" class="contact-card">
+          <div class="icon">💬</div>
+          <div class="name">微信</div>
+          <div class="val">your_wechat</div>
+        </a>
+        <a href="#" class="contact-card">
+          <div class="icon">📺</div>
+          <div class="name">B站</div>
+          <div class="val">@yourname</div>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- 页脚 -->
   <footer>
-    <span>© 2025 袁佳婷</span>
-    <span>用 ❤️ 构建 · Built with Heart</span>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark">袁</span>
+            袁佳婷
+          </a>
+          <p>用代码创造有温度的产品，专注于 Web 开发与人工智能。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <ul>
+              <li><a href="#about">关于</a></li>
+              <li><a href="#skills">技能</a></li>
+              <li><a href="#projects">项目</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>资源</h4>
+            <ul>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">联系</a></li>
+              <li><a href="#">博客</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>社交</h4>
+            <ul>
+              <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+              <li><a href="#">微信</a></li>
+              <li><a href="#">B站</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 袁佳婷 · 用 ❤️ 构建</span>
+        <div class="legal">
+          <a href="#">隐私政策</a>
+          <a href="#">使用条款</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // FAQ 折叠交互
     document.querySelectorAll('.faq-q').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
         const answer = item.querySelector('.faq-a');
         const isOpen = item.classList.contains('open');
-
-        // 关闭当前已打开的项
         if (isOpen) {
           item.classList.remove('open');
           answer.style.maxHeight = null;
@@ -747,7 +1075,6 @@
       });
     });
 
-    // 初始展开第一项
     document.querySelectorAll('.faq-item.open .faq-a').forEach(a => {
       a.style.maxHeight = a.scrollHeight + 'px';
     });
