@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>袁佳婷 · 个人网站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Monad 设计系统色板 */
+      --bg: #f6f3f1;        /* Parchment */
+      --text: #242424;      /* Off-Black */
+      --muted: #4e4d4d;     /* 次级文字 */
+      --border: #cecac8;    /* Ash */
+      --accent: #2b59d1;    /* Lake Blue */
+
+      /* 字体 */
+      --serif: "Newsreader", "Georgia", "Times New Roman", serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", "Menlo", monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--mono);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ 导航 ============ */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 241, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ============ Hero ============ */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 120px 28px 100px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -1.6px;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .hero .subtext {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.35;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 100px;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.15s, background 0.2s, color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2349b0;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--text);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: var(--text);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #000;
+      transform: translateY(-2px);
+    }
+
+    /* ============ 区块通用 ============ */
+    section.block {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .section-index {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    /* ============ 关于 ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+      max-width: 56ch;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+    }
+
+    .stat-card .num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-card .lab {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ============ 技能（pipeline 节点标签） ============ */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .node-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 12px 20px;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .node-tag .ico {
+      font-size: 0.75rem;
+    }
+
+    /* ============ 项目（feature 卡片） ============ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--text);
+      transform: translateY(-4px);
+    }
+
+    .card .icon {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card .tags {
+      gap: 8px;
+    }
+
+    .card .tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 6px 12px;
+    }
+
+    .card .links {
+      display: flex;
+      gap: 20px;
+      padding-top: 8px;
+    }
+
+    .card .links a {
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card .links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ============ FAQ 折叠 ============ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-q .q {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .faq-q .chev {
+      font-size: 1.25rem;
+      color: var(--text);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .faq-item.open .chev {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a p {
+      color: var(--muted);
+      padding-bottom: 40px;
+      max-width: 60ch;
+    }
+
+    /* ============ 联系 ============ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-card {
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 40px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-card:hover {
+      border-color: var(--text);
+      transform: translateY(-4px);
+    }
+
+    .contact-card .icon {
+      font-size: 1.25rem;
+    }
+
+    .contact-card .name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+    }
+
+    .contact-card .val {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ============ 页脚 ============ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 28px;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* ============ 响应式 ============ */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 80px 20px 64px;
+      }
+      section.block {
+        padding: 56px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo">袁佳婷</a>
+      <ul class="nav-links">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <p class="eyebrow">个人网站 · Personal Website</p>
+    <h1>用代码创造<br>有温度的产品</h1>
+    <p class="subtext">
+      你好，我是袁佳婷 —— 一名热爱 Web 开发与人工智能的开发者，
+      专注于把有趣的灵感变成真实可用的作品。
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">查看项目</a>
+      <a href="#contact" class="btn btn-ghost">联系我</a>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <section class="block" id="about">
+    <div class="section-head">
+      <h2 class="section-title">关于我</h2>
+      <span class="section-index">01 / About</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          我是一名热爱技术的开发者，喜欢探索新技术并动手实践。
+          从个人项目到开源贡献，始终保持着好奇心和学习的热情。
+        </p>
+        <p>
+          我相信代码可以改变世界，也希望通过自己的作品帮助更多人。
+          平时专注研究 Web 前端、后端开发和人工智能相关的领域。
+        </p>
+        <p>
+          工作之余，我喜欢阅读、旅行和摄影，用镜头记录生活中的美好瞬间。
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="num">10+</div>
+          <div class="lab">个人项目</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3年+</div>
+          <div class="lab">开发经验</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">50+</div>
+          <div class="lab">技术博客</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">∞</div>
+          <div class="lab">学习热情</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section class="block" id="skills">
+    <div class="section-head">
+      <h2 class="section-title">技能栈</h2>
+      <span class="section-index">02 / Skills</span>
+    </div>
+    <div class="tags">
+      <span class="node-tag"><span class="ico">🌐</span> HTML / CSS</span>
+      <span class="node-tag"><span class="ico">⚡</span> JavaScript</span>
+      <span class="node-tag"><span class="ico">🐍</span> Python</span>
+      <span class="node-tag"><span class="ico">🤖</span> 人工智能</span>
+      <span class="node-tag"><span class="ico">🗄️</span> 数据库</span>
+      <span class="node-tag"><span class="ico">🎨</span> UI 设计</span>
+      <span class="node-tag"><span class="ico">🔧</span> Git</span>
+      <span class="node-tag"><span class="ico">📦</span> Node.js</span>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section class="block" id="projects">
+    <div class="section-head">
+      <h2 class="section-title">个人项目</h2>
+      <span class="section-index">03 / Projects</span>
+    </div>
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>智能聊天助手</h3>
+        <p>基于大语言模型构建的智能对话应用，支持多轮对话、上下文理解和个性化回复。</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">AI</span>
+          <span class="tag">Web</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>个人博客系统</h3>
+        <p>从零搭建的个人博客平台，支持 Markdown 写作、标签分类和全文搜索功能。</p>
+        <div class="tags">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>数据可视化面板</h3>
+        <p>实时数据可视化仪表盘，通过图表直观展示业务数据，支持自定义筛选和导出。</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">图表库</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>待办事项应用</h3>
+        <p>简洁高效的待办事项管理工具，支持任务分类、优先级设置和本地数据持久化。</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">响应式</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎮</div>
+        <h3>小游戏合集</h3>
+        <p>用原生 JavaScript 开发的休闲小游戏，包含贪吃蛇、俄罗斯方块等经典玩法。</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Canvas</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌍</div>
+        <h3>天气查询网站</h3>
+        <p>调用开放 API 的天气查询应用，支持城市搜索、未来天气预报和主题切换。</p>
+        <div class="tags">
+          <span class="tag">API</span>
+          <span class="tag">Web</span>
+        </div>
+        <div class="links">
+          <a href="#">查看详情 →</a>
+          <a href="#">源码</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2 class="section-title">常见问题</h2>
+      <span class="section-index">04 / FAQ</span>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">
+          <span class="q">我可以和你合作一个项目吗？</span>
+          <span class="chev">↓</span>
+        </button>
+        <div class="faq-a">
+          <p>当然可以！欢迎通过下方联系方式与我交流，无论是产品开发、技术咨询还是设计合作，我都非常乐意沟通。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="q">你主要使用什么技术栈？</span>
+          <span class="chev">↓</span>
+        </button>
+        <div class="faq-a">
+          <p>我主要使用 HTML/CSS、JavaScript、Python 等技术，并对人工智能与 Web 全栈开发有浓厚兴趣，能根据项目需求灵活选择工具。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="q">项目源码在哪里可以找到？</span>
+          <span class="chev">↓</span>
+        </button>
+        <div class="faq-a">
+          <p>大部分项目源码会发布在 GitHub 上，欢迎关注我的主页获取最新动态。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="block" id="contact">
+    <div class="section-head">
+      <h2 class="section-title">联系我</h2>
+      <span class="section-index">05 / Contact</span>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:yourname@example.com" class="contact-card">
+        <div class="icon">📧</div>
+        <div class="name">邮箱</div>
+        <div class="val">yourname@example.com</div>
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-card">
+        <div class="icon">🐙</div>
+        <div class="name">GitHub</div>
+        <div class="val">github.com/yourname</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="icon">💬</div>
+        <div class="name">微信</div>
+        <div class="val">your_wechat</div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="icon">📺</div>
+        <div class="name">B站</div>
+        <div class="val">@yourname</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <span>© 2025 袁佳婷</span>
+    <span>用 ❤️ 构建 · Built with Heart</span>
+  </footer>
+
+  <script>
+    // FAQ 折叠交互
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+
+        // 关闭当前已打开的项
+        if (isOpen) {
+          item.classList.remove('open');
+          answer.style.maxHeight = null;
+        } else {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // 初始展开第一项
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(a => {
+      a.style.maxHeight = a.scrollHeight + 'px';
+    });
+  </script>
+</body>
+</html>
